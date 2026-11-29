@@ -1,0 +1,18 @@
+FROM node:24.18.0-bookworm-slim
+WORKDIR /opt/notifyqa
+COPY package.json package-lock.json ./
+COPY apps/api/package.json apps/api/
+COPY apps/web/package.json apps/web/
+COPY apps/provider-simulator/package.json apps/provider-simulator/
+COPY packages/core/package.json packages/core/
+COPY packages/adapters/package.json packages/adapters/
+COPY packages/contracts/package.json packages/contracts/
+RUN npm ci --omit=dev --no-audit
+COPY apps/api/src apps/api/src
+COPY apps/provider-simulator/src apps/provider-simulator/src
+COPY packages packages
+RUN mkdir data reports && chown node:node data reports
+USER node
+ENV HOST=0.0.0.0
+CMD ["node", "--disable-warning=ExperimentalWarning", "--experimental-transform-types", "apps/api/src/index.ts"]
+

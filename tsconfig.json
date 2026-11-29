@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "Bundler",
+    "strict": true, "noEmit": true, "isolatedModules": true,
+    "verbatimModuleSyntax": true, "jsx": "react-jsx",
+    "allowImportingTsExtensions": true, "skipLibCheck": true,
+    "types": ["node"], "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["apps", "packages", "tests", "performance", "scripts", "*.ts"],
+  "exclude": ["**/dist", "tests/architecture/fixtures"]
+}

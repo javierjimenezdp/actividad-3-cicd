@@ -1,0 +1,10 @@
+{
+  "name": "@notifyqa/web",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@notifyqa/contracts": "*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

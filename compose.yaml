@@ -1,0 +1,78 @@
+name: notifyqa-lab
+x-service: &service
+  build:
+    context: .
+    dockerfile: Dockerfile.services
+  image: notifyqa-lab-services:1.0.0
+
+services:
+  simulator:
+    <<: *service
+    command:
+      [
+        'node',
+        '--disable-warning=ExperimentalWarning',
+        '--experimental-transform-types',
+        'apps/provider-simulator/src/index.ts',
+      ]
+    environment:
+      LAB_MODE: ${LAB_MODE:-true}
+      SIMULATOR_PORT: '4301'
+      SIMULATOR_DB: /opt/notifyqa/data/simulator.sqlite
+    ports: ['127.0.0.1:4301:4301']
+    volumes: [simulator-data:/opt/notifyqa/data]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4301/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 2s
+      retries: 8
+  api:
+    <<: *service
+    depends_on:
+      simulator:
+        condition: service_healthy
+    environment:
+      APP_ENV: demo
+      LAB_MODE: ${LAB_MODE:-true}
+      API_PORT: '4300'
+      NOTIFICATION_PROVIDER: ${NOTIFICATION_PROVIDER:-http}
+      NOTIFICATION_REPOSITORY: ${NOTIFICATION_REPOSITORY:-sqlite}
+      PROVIDER_URL: http://simulator:4301
+      PROVIDER_SCOPE: compose-demo
+      SQLITE_PATH: /opt/notifyqa/data/demo.sqlite
+    ports: ['127.0.0.1:4300:4300']
+    volumes: [app-data:/opt/notifyqa/data]
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:4300/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 2s
+      retries: 8
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ['127.0.0.1:4310:8080']
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:8080/']
+      interval: 3s
+      timeout: 2s
+      retries: 8
+
+volumes:
+  app-data:
+  simulator-data:

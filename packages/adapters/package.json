@@ -1,0 +1,14 @@
+{
+  "name": "@notifyqa/adapters",
+  "type": "module",
+  "private": true,
+  "exports": {
+    "./memory": "./src/memory.ts",
+    "./sqlite": "./src/sqlite.ts",
+    "./http": "./src/http.ts"
+  },
+  "dependencies": {
+    "@notifyqa/core": "*",
+    "@notifyqa/contracts": "*"
+  }
+}

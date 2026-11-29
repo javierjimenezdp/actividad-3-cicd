@@ -1,0 +1,9 @@
+{
+  "name": "@notifyqa/provider-simulator",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@notifyqa/contracts": "*",
+    "fastify": "5.12.8"
+  }
+}
