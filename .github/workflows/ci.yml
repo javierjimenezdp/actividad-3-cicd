@@ -1,0 +1,36 @@
+name: Integración continua
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Verificar NotifyQA Lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.18.0'
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci --no-audit
+      - name: Analizar el código
+        run: npm run lint
+      - name: Ejecutar pruebas unitarias
+        run: npm run test:unit
+      - name: Ejecutar pruebas de integración
+        run: npm run test:integration
+      - name: Verificar límites de arquitectura
+        run: npm run test:architecture
+      - name: Comprobar tipos y compilar la interfaz
+        run: npm run build
