@@ -14,6 +14,8 @@ NotifyQA Lab es una aplicación web para registrar notificaciones de prueba y co
 | --- | --- |
 | [Workflow de CI](.github/workflows/ci.yml) | Eventos, instalación, pruebas y compilación |
 | [Jenkinsfile](Jenkinsfile) | Clonado, construcción y publicación |
+| [Guía de ejecución](GUIA-DE-EJECUCION.md) | Instalación, pasos en VS Code y resultados esperados |
+| [Evidencias paso a paso](Evidences/README.md) | Capturas por criterio de la rúbrica y recorrido E2E |
 | [Documentación técnica](docs/documentacion-tecnica.md) | Decisiones, configuración, validaciones y evidencias |
 | [Evidencias](docs/evidencias/README.md) | Capturas y resultados registrados |
 
